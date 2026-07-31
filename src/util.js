@@ -20,4 +20,8 @@ function generateWarrantyNumber() {
   return `WNT-${todayCompact()}-${shortCode()}`;
 }
 
-module.exports = { newId, generateCoaNumber, generateWarrantyNumber };
+function asyncHandler(fn) {
+  return (req, res, next) => fn(req, res, next).catch(next);
+}
+
+module.exports = { newId, generateCoaNumber, generateWarrantyNumber, asyncHandler };

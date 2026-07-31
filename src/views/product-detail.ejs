@@ -45,7 +45,7 @@
       <div class="photo-grid">
         <% photos.forEach(photo => { %>
           <figure>
-            <img src="/uploads/<%= product.id %>/<%= photo.file_name %>" alt="<%= photo.label %>" />
+            <img src="<%= photo.url %>" alt="<%= photo.label %>" />
             <figcaption>
               <span><%= photo.label %></span>
               <form method="post" action="/products/<%= product.id %>/photos/<%= photo.id %>/delete" onsubmit="return confirm('ลบรูปนี้?')">
