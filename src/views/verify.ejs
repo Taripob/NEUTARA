@@ -1,0 +1,92 @@
+<%- include('partials/head', { title: 'ตรวจสอบสินค้า — ' + product.brand + ' ' + product.model }) %>
+<header class="topbar">
+  <span><%= settings.shop_name %></span>
+</header>
+<main>
+  <div class="card" style="text-align:center">
+    <span class="badge ok">ผ่านการตรวจสอบโดยร้าน</span>
+    <h1><%= product.brand %> <%= product.model %></h1>
+    <p class="muted">ผลการตรวจสอบสินค้ามือสองชิ้นนี้ ตรวจสอบโดย <%= settings.shop_name %></p>
+  </div>
+
+  <div class="card">
+    <h3>ข้อมูลสินค้า</h3>
+    <dl style="display:grid;grid-template-columns:160px 1fr;gap:6px 10px">
+      <dt><strong>รหัสสินค้า</strong></dt><dd><%= product.product_code || '-' %></dd>
+      <dt><strong>Serial Number</strong></dt><dd><%= maskedSerial || '-' %></dd>
+      <dt><strong>Date Code</strong></dt><dd><%= product.date_code || '-' %></dd>
+    </dl>
+  </div>
+
+  <div class="card">
+    <h3>1. รายการตรวจสอบความแท้</h3>
+    <%
+      const checks = [
+        ['งานเย็บ (Stitching)', product.check_stitching],
+        ['วัสดุ (Material)', product.check_material],
+        ['โลโก้ (Logo)', product.check_logo],
+        ['Hardware', product.check_hardware],
+        ['รหัสรุ่น (Model Code)', product.check_model_code],
+      ];
+    %>
+    <% checks.forEach(([label, ok]) => { %>
+      <p><span class="badge <%= ok ? 'ok' : 'no' %>"><%= ok ? '✓' : '—' %></span> <%= label %></p>
+    <% }) %>
+  </div>
+
+  <div class="card">
+    <h3>3. NFC / Digital Authentication</h3>
+    <% if (product.nfc_supported) { %>
+      <p><span class="badge <%= product.nfc_verified ? 'ok' : 'no' %>"><%= product.nfc_verified ? 'ตรวจสอบผ่านแล้ว' : 'ยังไม่ได้ตรวจสอบ' %></span></p>
+    <% } else { %>
+      <p class="muted">รุ่นนี้ไม่รองรับ NFC</p>
+    <% } %>
+  </div>
+
+  <div class="card">
+    <h3>4. ใบเสร็จเดิม</h3>
+    <p><span class="badge <%= product.has_original_receipt ? 'ok' : 'no' %>"><%= product.has_original_receipt ? ('มี — ' + (product.receipt_source || '')) : 'ไม่มีใบเสร็จเดิม' %></span></p>
+  </div>
+
+  <div class="card">
+    <h3>5. ใบรับรองการตรวจแท้ (Certificate of Authenticity)</h3>
+    <p><strong>เลขที่:</strong> <%= product.coa_number %></p>
+    <p><strong>ออกเมื่อ:</strong> <%= product.coa_issued_at %> โดย <%= product.coa_issuer || settings.shop_name %></p>
+  </div>
+
+  <% if (photos.length > 0) { %>
+  <div class="card">
+    <h3>6. รูปถ่ายหลักฐาน</h3>
+    <div class="photo-grid">
+      <% photos.forEach(photo => { %>
+        <figure>
+          <img src="/uploads/<%= product.id %>/<%= photo.file_name %>" alt="<%= photo.label %>" />
+          <figcaption><span><%= photo.label %></span></figcaption>
+        </figure>
+      <% }) %>
+    </div>
+  </div>
+  <% } %>
+
+  <div class="card">
+    <h3>7. ใบรับประกันความแท้จากร้าน</h3>
+    <p><strong>เลขที่:</strong> <%= product.warranty_number %></p>
+    <% if (product.sold_at) { %><p><strong>วันที่ขาย:</strong> <%= product.sold_at %></p><% } %>
+    <p><%= product.warranty_terms || settings.default_warranty_terms %></p>
+  </div>
+
+  <div class="card">
+    <h3>8. นโยบายคืนเงินกรณีตรวจพบว่าไม่แท้</h3>
+    <p><%= settings.refund_policy %></p>
+  </div>
+
+  <% if (settings.shop_contact) { %>
+  <div class="card">
+    <h3>ติดต่อร้าน</h3>
+    <p><%= settings.shop_contact %></p>
+  </div>
+  <% } %>
+</main>
+<footer>สร้างโดย NEUTARA</footer>
+</body>
+</html>

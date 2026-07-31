@@ -1,0 +1,101 @@
+<%- include('partials/head', { title: 'เพิ่มสินค้า — NEUTARA' }) %>
+<%- include('partials/admin-nav') %>
+<main>
+  <h1>เพิ่มสินค้ามือสอง</h1>
+  <form method="post" action="/products">
+    <fieldset>
+      <legend>ข้อมูลสินค้า</legend>
+      <div class="grid cols-2">
+        <div><label>แบรนด์ *</label><input name="brand" required /></div>
+        <div><label>รุ่น / โมเดล *</label><input name="model" required /></div>
+        <div><label>รหัสสินค้า (Product Code)</label><input name="product_code" /></div>
+        <div><label>หมวดหมู่</label><input name="category" placeholder="กระเป๋า, นาฬิกา, รองเท้า ฯลฯ" /></div>
+        <div><label>ราคา (บาท)</label><input name="price" type="number" step="0.01" /></div>
+        <div>
+          <label>สถานะ</label>
+          <select name="status">
+            <option value="available">พร้อมขาย</option>
+            <option value="sold">ขายแล้ว</option>
+          </select>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>1. ตรวจสอบตัวสินค้าแท้</legend>
+      <div class="grid cols-2">
+        <div class="check-row"><input type="checkbox" id="check_stitching" name="check_stitching" /><label for="check_stitching">งานเย็บ (Stitching)</label></div>
+        <div class="check-row"><input type="checkbox" id="check_material" name="check_material" /><label for="check_material">วัสดุ (Material)</label></div>
+        <div class="check-row"><input type="checkbox" id="check_logo" name="check_logo" /><label for="check_logo">โลโก้ (Logo)</label></div>
+        <div class="check-row"><input type="checkbox" id="check_hardware" name="check_hardware" /><label for="check_hardware">Hardware</label></div>
+        <div class="check-row"><input type="checkbox" id="check_model_code" name="check_model_code" /><label for="check_model_code">รหัสรุ่น (Model Code)</label></div>
+      </div>
+      <label>บันทึกเพิ่มเติม</label>
+      <textarea name="checklist_notes" placeholder="รายละเอียดจุดที่ตรวจสอบ"></textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Serial Number / Date Code</legend>
+      <div class="grid cols-2">
+        <div><label>Serial Number</label><input name="serial_number" /></div>
+        <div><label>Date Code</label><input name="date_code" /></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. NFC / Digital Authentication</legend>
+      <div class="check-row"><input type="checkbox" id="nfc_supported" name="nfc_supported" /><label for="nfc_supported">รุ่นนี้รองรับ NFC / Digital ID</label></div>
+      <div class="grid cols-2">
+        <div><label>NFC Tag UID / รหัสอ้างอิง</label><input name="nfc_tag_uid" /></div>
+        <div class="check-row"><input type="checkbox" id="nfc_verified" name="nfc_verified" /><label for="nfc_verified">ตรวจสอบผ่าน NFC แล้ว</label></div>
+      </div>
+      <label>บันทึกผลตรวจ NFC</label>
+      <textarea name="nfc_note"></textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend>4. ใบเสร็จเดิม</legend>
+      <div class="check-row"><input type="checkbox" id="has_original_receipt" name="has_original_receipt" /><label for="has_original_receipt">มีใบเสร็จเดิม</label></div>
+      <div class="grid cols-2">
+        <div>
+          <label>แหล่งที่มา</label>
+          <select name="receipt_source">
+            <option value="">- ไม่ระบุ -</option>
+            <option value="Official Store">Official Store</option>
+            <option value="Authorized Retailer">Authorized Retailer</option>
+            <option value="Other">อื่น ๆ</option>
+          </select>
+        </div>
+        <div><label>หมายเหตุ</label><input name="receipt_note" /></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>5. Certificate of Authenticity (ออกโดยร้าน)</legend>
+      <p class="muted">เลขที่ใบรับรองจะถูกสร้างให้อัตโนมัติเมื่อบันทึก</p>
+      <div class="grid cols-2">
+        <div><label>ผู้ตรวจสอบ / ผู้ออกใบรับรอง</label><input name="coa_issuer" value="<%= settings.shop_name %>" /></div>
+      </div>
+      <label>หมายเหตุใบรับรอง</label>
+      <textarea name="coa_note"></textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend>7. ใบรับประกันความแท้จากร้าน</legend>
+      <p class="muted">เลขที่ใบรับประกันจะถูกสร้างให้อัตโนมัติเมื่อบันทึก</p>
+      <div class="grid cols-2">
+        <div><label>วันที่ขาย</label><input name="sold_at" type="date" /></div>
+      </div>
+      <label>เงื่อนไขการรับประกัน</label>
+      <textarea name="warranty_terms"><%= settings.default_warranty_terms %></textarea>
+    </fieldset>
+
+    <div class="actions">
+      <button class="btn" type="submit">บันทึกสินค้า</button>
+      <a class="btn secondary" href="/">ยกเลิก</a>
+    </div>
+  </form>
+</main>
+<footer>NEUTARA</footer>
+</body>
+</html>

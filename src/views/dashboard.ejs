@@ -1,0 +1,40 @@
+<%- include('partials/head', { title: 'รายการสินค้า — NEUTARA' }) %>
+<%- include('partials/admin-nav') %>
+<main>
+  <h1>รายการสินค้ามือสอง</h1>
+  <p class="muted">จัดการหลักฐานความแท้ ใบรับรอง ใบรับประกัน และ QR Code สำหรับตรวจสอบของลูกค้า</p>
+
+  <div class="card">
+    <% if (products.length === 0) { %>
+      <p class="muted">ยังไม่มีสินค้าในระบบ — <a href="/products/new">เพิ่มสินค้าชิ้นแรก</a></p>
+    <% } else { %>
+      <table>
+        <thead>
+          <tr>
+            <th>แบรนด์ / รุ่น</th>
+            <th>รหัสสินค้า</th>
+            <th>Serial</th>
+            <th>สถานะ</th>
+            <th>COA</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% products.forEach(p => { %>
+            <tr>
+              <td><a href="/products/<%= p.id %>"><strong><%= p.brand %></strong> <%= p.model %></a></td>
+              <td><%= p.product_code || '-' %></td>
+              <td><%= p.serial_number || '-' %></td>
+              <td><span class="badge status-<%= p.status %>"><%= p.status === 'available' ? 'พร้อมขาย' : 'ขายแล้ว' %></span></td>
+              <td><%= p.coa_number %></td>
+              <td><a class="btn secondary" href="/products/<%= p.id %>">เปิด</a></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    <% } %>
+  </div>
+</main>
+<footer>NEUTARA</footer>
+</body>
+</html>

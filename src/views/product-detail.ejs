@@ -1,0 +1,161 @@
+<%- include('partials/head', { title: product.brand + ' ' + product.model + ' — NEUTARA' }) %>
+<%- include('partials/admin-nav') %>
+<main>
+  <h1><%= product.brand %> <%= product.model %></h1>
+  <span class="badge status-<%= product.status %>"><%= product.status === 'available' ? 'พร้อมขาย' : 'ขายแล้ว' %></span>
+
+  <div class="grid cols-2">
+    <div class="card qr-box">
+      <h3>9. QR Code สำหรับลูกค้าตรวจสอบ</h3>
+      <img src="/products/<%= product.id %>/qrcode.png" alt="QR verify code" />
+      <p class="muted"><a href="<%= verifyUrl %>" target="_blank" rel="noopener"><%= verifyUrl %></a></p>
+      <p class="muted">พิมพ์ QR นี้แปะไว้กับตัวสินค้า หรือแนบในใบรับประกัน</p>
+    </div>
+    <div class="card">
+      <h3>เอกสารที่ออกได้</h3>
+      <p><strong>เลข COA:</strong> <%= product.coa_number %></p>
+      <p><strong>เลขใบรับประกัน:</strong> <%= product.warranty_number %></p>
+      <div class="actions">
+        <a class="btn" href="/products/<%= product.id %>/certificate" target="_blank">5. เปิดใบรับรองความแท้ (COA)</a>
+        <a class="btn" href="/products/<%= product.id %>/warranty" target="_blank">7. เปิดใบรับประกันความแท้</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>6. รูปถ่ายหลักฐาน</h3>
+    <form method="post" action="/products/<%= product.id %>/photos" enctype="multipart/form-data" class="grid cols-3" style="align-items:end">
+      <div>
+        <label>ประเภทรูป</label>
+        <select name="label">
+          <option value="serial">Serial</option>
+          <option value="tag">Tag</option>
+          <option value="logo">Logo</option>
+          <option value="hardware">Hardware</option>
+          <option value="other">อื่น ๆ</option>
+        </select>
+      </div>
+      <div><label>ไฟล์รูป</label><input type="file" name="photo" accept="image/*" required /></div>
+      <div><button class="btn" type="submit">อัปโหลด</button></div>
+    </form>
+
+    <% if (photos.length === 0) { %>
+      <p class="muted">ยังไม่มีรูปถ่ายหลักฐาน</p>
+    <% } else { %>
+      <div class="photo-grid">
+        <% photos.forEach(photo => { %>
+          <figure>
+            <img src="/uploads/<%= product.id %>/<%= photo.file_name %>" alt="<%= photo.label %>" />
+            <figcaption>
+              <span><%= photo.label %></span>
+              <form method="post" action="/products/<%= product.id %>/photos/<%= photo.id %>/delete" onsubmit="return confirm('ลบรูปนี้?')">
+                <button class="btn danger" type="submit" style="padding:2px 8px;font-size:0.7rem">ลบ</button>
+              </form>
+            </figcaption>
+          </figure>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+
+  <form method="post" action="/products/<%= product.id %>">
+    <fieldset>
+      <legend>ข้อมูลสินค้า</legend>
+      <div class="grid cols-2">
+        <div><label>แบรนด์ *</label><input name="brand" required value="<%= product.brand %>" /></div>
+        <div><label>รุ่น / โมเดล *</label><input name="model" required value="<%= product.model %>" /></div>
+        <div><label>รหัสสินค้า (Product Code)</label><input name="product_code" value="<%= product.product_code || '' %>" /></div>
+        <div><label>หมวดหมู่</label><input name="category" value="<%= product.category || '' %>" /></div>
+        <div><label>ราคา (บาท)</label><input name="price" type="number" step="0.01" value="<%= product.price || '' %>" /></div>
+        <div>
+          <label>สถานะ</label>
+          <select name="status">
+            <option value="available" <%= product.status === 'available' ? 'selected' : '' %>>พร้อมขาย</option>
+            <option value="sold" <%= product.status === 'sold' ? 'selected' : '' %>>ขายแล้ว</option>
+          </select>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>1. ตรวจสอบตัวสินค้าแท้</legend>
+      <div class="grid cols-2">
+        <div class="check-row"><input type="checkbox" id="check_stitching" name="check_stitching" <%= product.check_stitching ? 'checked' : '' %> /><label for="check_stitching">งานเย็บ (Stitching)</label></div>
+        <div class="check-row"><input type="checkbox" id="check_material" name="check_material" <%= product.check_material ? 'checked' : '' %> /><label for="check_material">วัสดุ (Material)</label></div>
+        <div class="check-row"><input type="checkbox" id="check_logo" name="check_logo" <%= product.check_logo ? 'checked' : '' %> /><label for="check_logo">โลโก้ (Logo)</label></div>
+        <div class="check-row"><input type="checkbox" id="check_hardware" name="check_hardware" <%= product.check_hardware ? 'checked' : '' %> /><label for="check_hardware">Hardware</label></div>
+        <div class="check-row"><input type="checkbox" id="check_model_code" name="check_model_code" <%= product.check_model_code ? 'checked' : '' %> /><label for="check_model_code">รหัสรุ่น (Model Code)</label></div>
+      </div>
+      <label>บันทึกเพิ่มเติม</label>
+      <textarea name="checklist_notes"><%= product.checklist_notes || '' %></textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Serial Number / Date Code</legend>
+      <div class="grid cols-2">
+        <div><label>Serial Number</label><input name="serial_number" value="<%= product.serial_number || '' %>" /></div>
+        <div><label>Date Code</label><input name="date_code" value="<%= product.date_code || '' %>" /></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. NFC / Digital Authentication</legend>
+      <div class="check-row"><input type="checkbox" id="nfc_supported" name="nfc_supported" <%= product.nfc_supported ? 'checked' : '' %> /><label for="nfc_supported">รุ่นนี้รองรับ NFC / Digital ID</label></div>
+      <div class="grid cols-2">
+        <div><label>NFC Tag UID / รหัสอ้างอิง</label><input name="nfc_tag_uid" value="<%= product.nfc_tag_uid || '' %>" /></div>
+        <div class="check-row"><input type="checkbox" id="nfc_verified" name="nfc_verified" <%= product.nfc_verified ? 'checked' : '' %> /><label for="nfc_verified">ตรวจสอบผ่าน NFC แล้ว</label></div>
+      </div>
+      <label>บันทึกผลตรวจ NFC</label>
+      <textarea name="nfc_note"><%= product.nfc_note || '' %></textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend>4. ใบเสร็จเดิม</legend>
+      <div class="check-row"><input type="checkbox" id="has_original_receipt" name="has_original_receipt" <%= product.has_original_receipt ? 'checked' : '' %> /><label for="has_original_receipt">มีใบเสร็จเดิม</label></div>
+      <div class="grid cols-2">
+        <div>
+          <label>แหล่งที่มา</label>
+          <select name="receipt_source">
+            <option value="" <%= !product.receipt_source ? 'selected' : '' %>>- ไม่ระบุ -</option>
+            <option value="Official Store" <%= product.receipt_source === 'Official Store' ? 'selected' : '' %>>Official Store</option>
+            <option value="Authorized Retailer" <%= product.receipt_source === 'Authorized Retailer' ? 'selected' : '' %>>Authorized Retailer</option>
+            <option value="Other" <%= product.receipt_source === 'Other' ? 'selected' : '' %>>อื่น ๆ</option>
+          </select>
+        </div>
+        <div><label>หมายเหตุ</label><input name="receipt_note" value="<%= product.receipt_note || '' %>" /></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>5. Certificate of Authenticity (ออกโดยร้าน)</legend>
+      <p class="muted">เลขที่: <strong><%= product.coa_number %></strong> ออกเมื่อ <%= product.coa_issued_at %></p>
+      <div class="grid cols-2">
+        <div><label>ผู้ตรวจสอบ / ผู้ออกใบรับรอง</label><input name="coa_issuer" value="<%= product.coa_issuer || '' %>" /></div>
+      </div>
+      <label>หมายเหตุใบรับรอง</label>
+      <textarea name="coa_note"><%= product.coa_note || '' %></textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend>7. ใบรับประกันความแท้จากร้าน</legend>
+      <p class="muted">เลขที่: <strong><%= product.warranty_number %></strong></p>
+      <div class="grid cols-2">
+        <div><label>วันที่ขาย</label><input name="sold_at" type="date" value="<%= product.sold_at || '' %>" /></div>
+      </div>
+      <label>เงื่อนไขการรับประกัน</label>
+      <textarea name="warranty_terms"><%= product.warranty_terms || '' %></textarea>
+    </fieldset>
+
+    <div class="actions">
+      <button class="btn" type="submit">บันทึกการแก้ไข</button>
+      <a class="btn secondary" href="/">กลับรายการ</a>
+    </div>
+  </form>
+
+  <form method="post" action="/products/<%= product.id %>/delete" onsubmit="return confirm('ลบสินค้านี้ถาวร?')" style="margin-top:20px">
+    <button class="btn danger" type="submit">ลบสินค้านี้</button>
+  </form>
+</main>
+<footer>NEUTARA</footer>
+</body>
+</html>

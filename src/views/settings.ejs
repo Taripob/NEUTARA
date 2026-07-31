@@ -1,0 +1,26 @@
+<%- include('partials/head', { title: 'ตั้งค่าร้าน — NEUTARA' }) %>
+<%- include('partials/admin-nav') %>
+<main>
+  <h1>ตั้งค่าร้าน</h1>
+  <p class="muted">ค่าเริ่มต้นเหล่านี้จะถูกใช้ในใบรับรอง ใบรับประกัน และหน้าตรวจสอบสินค้าของลูกค้า</p>
+  <form method="post" action="/settings" class="card">
+    <label>ชื่อร้าน</label>
+    <input name="shop_name" value="<%= settings.shop_name %>" />
+
+    <label>ข้อมูลติดต่อร้าน</label>
+    <input name="shop_contact" value="<%= settings.shop_contact %>" placeholder="เบอร์โทร / LINE / IG" />
+
+    <label>8. นโยบายคืนเงินกรณีตรวจพบว่าไม่แท้</label>
+    <textarea name="refund_policy" rows="4"><%= settings.refund_policy %></textarea>
+
+    <label>เงื่อนไขใบรับประกันเริ่มต้น</label>
+    <textarea name="default_warranty_terms" rows="4"><%= settings.default_warranty_terms %></textarea>
+
+    <div class="actions">
+      <button class="btn" type="submit">บันทึก</button>
+    </div>
+  </form>
+</main>
+<footer>NEUTARA</footer>
+</body>
+</html>

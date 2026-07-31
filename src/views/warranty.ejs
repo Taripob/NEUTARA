@@ -1,0 +1,41 @@
+<%- include('partials/head', { title: 'ใบรับประกันความแท้ — ' + product.brand + ' ' + product.model }) %>
+<%- include('partials/admin-nav') %>
+<main>
+  <div class="print-actions">
+    <button class="btn" onclick="window.print()">พิมพ์ใบรับประกัน</button>
+  </div>
+  <div class="doc">
+    <h1>ใบรับประกันความแท้ของสินค้า</h1>
+    <div class="sub">ออกโดย <%= settings.shop_name %> — เลขที่ <%= product.warranty_number %></div>
+
+    <dl>
+      <dt>แบรนด์ / รุ่น</dt><dd><%= product.brand %> <%= product.model %></dd>
+      <dt>รหัสสินค้า</dt><dd><%= product.product_code || '-' %></dd>
+      <dt>Serial Number</dt><dd><%= product.serial_number || '-' %></dd>
+      <dt>Date Code</dt><dd><%= product.date_code || '-' %></dd>
+      <dt>วันที่ขาย</dt><dd><%= product.sold_at || '-' %></dd>
+      <dt>ราคาขาย</dt><dd><%= product.price ? Number(product.price).toLocaleString('th-TH') + ' บาท' : '-' %></dd>
+      <dt>อ้างอิงใบรับรอง COA</dt><dd><%= product.coa_number %></dd>
+      <dt>ติดต่อร้าน</dt><dd><%= settings.shop_contact || '-' %></dd>
+    </dl>
+
+    <h3>เงื่อนไขการรับประกัน</h3>
+    <p><%= product.warranty_terms || settings.default_warranty_terms %></p>
+
+    <div class="policy">
+      <strong>นโยบายคืนเงินกรณีตรวจพบว่าไม่แท้:</strong> <%= settings.refund_policy %>
+    </div>
+
+    <div class="signature">
+      <div><%= settings.shop_name %></div>
+      <div>ลูกค้าผู้ซื้อ</div>
+    </div>
+
+    <p class="muted" style="text-align:center;margin-top:20px">
+      สแกน QR หรือเข้า /verify/<%= product.id %> เพื่อตรวจสอบข้อมูลสินค้านี้ออนไลน์
+    </p>
+  </div>
+</main>
+<footer>NEUTARA</footer>
+</body>
+</html>

@@ -1,0 +1,144 @@
+:root {
+  --ink: #1c1b19;
+  --paper: #faf8f4;
+  --line: #ddd7cb;
+  --accent: #8a6d3b;
+  --accent-dark: #5c4826;
+  --good: #2f6f4e;
+  --bad: #a4373a;
+  font-family: "Segoe UI", "Noto Sans Thai", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+header.topbar {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+header.topbar a {
+  color: var(--paper);
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+header.topbar nav a { margin-left: 18px; font-weight: 400; opacity: 0.85; }
+header.topbar nav a:hover { opacity: 1; }
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+h1, h2, h3 { color: var(--accent-dark); }
+
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 18px;
+}
+
+.grid { display: grid; gap: 16px; }
+.grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+
+@media (max-width: 640px) {
+  .grid.cols-2, .grid.cols-3 { grid-template-columns: 1fr; }
+}
+
+label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; }
+input, select, textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  margin-bottom: 12px;
+  background: #fff;
+}
+textarea { min-height: 70px; resize: vertical; }
+
+.check-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.check-row input { width: auto; margin: 0; }
+.check-row label { margin: 0; font-weight: 500; }
+
+fieldset { border: 1px solid var(--line); border-radius: 8px; margin-bottom: 18px; padding: 14px 16px; }
+legend { font-weight: 700; color: var(--accent-dark); padding: 0 6px; }
+
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 9px 18px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+.btn:hover { background: var(--accent-dark); }
+.btn.secondary { background: #efe9dc; color: var(--ink); }
+.btn.danger { background: var(--bad); }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); font-size: 0.92rem; }
+th { color: var(--accent-dark); }
+
+.badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+.badge.ok { background: #e2f1e8; color: var(--good); }
+.badge.no { background: #f6e3e1; color: var(--bad); }
+.badge.status-available { background: #e2f1e8; color: var(--good); }
+.badge.status-sold { background: #eee; color: #777; }
+
+.photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.photo-grid figure { margin: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; }
+.photo-grid img { width: 100%; height: 110px; object-fit: cover; display: block; }
+.photo-grid figcaption { padding: 6px 8px; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; }
+
+.qr-box { text-align: center; }
+.qr-box img { max-width: 220px; }
+
+.doc {
+  background: #fff;
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  padding: 40px;
+  max-width: 720px;
+  margin: 24px auto;
+}
+.doc h1 { text-align: center; margin-top: 0; }
+.doc .sub { text-align: center; color: #777; margin-bottom: 24px; }
+.doc dl { display: grid; grid-template-columns: 180px 1fr; gap: 8px 12px; }
+.doc dt { font-weight: 700; color: var(--accent-dark); }
+.doc dd { margin: 0; }
+.doc .policy { margin-top: 24px; padding: 14px; background: #faf6ea; border-radius: 8px; font-size: 0.9rem; }
+.doc .signature { margin-top: 40px; display: flex; justify-content: space-between; }
+.doc .signature div { text-align: center; width: 45%; border-top: 1px solid var(--ink); padding-top: 6px; font-size: 0.85rem; }
+
+.print-actions { text-align: center; margin: 16px 0; }
+@media print {
+  header.topbar, .print-actions, footer { display: none !important; }
+  body { background: #fff; }
+  .doc { border-color: #000; margin: 0; }
+}
+
+.muted { color: #777; font-size: 0.85rem; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+footer { text-align: center; color: #999; font-size: 0.8rem; padding: 24px; }
